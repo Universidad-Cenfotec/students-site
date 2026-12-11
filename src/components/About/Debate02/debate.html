@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript y el DOM </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tema-claro">
+  <main>
+    <h1>Debate 2</h1>
+    <p>Tres ejemplos de JavaScript segun la interaccion del usuario.</p>
+
+    <!-- Ejemplo 1 evento mouseover -->
+    <section>
+      <h2>Ejemplo 1 Mouseover </h2>
+      <p>Pasa el mouse sobre una de las opciones para cambiar los colores de la página.</p>
+
+      <div class="opciones">
+        <div class="opcion activa" data-tema="claro">Claro</div>
+        <div class="opcion" data-tema="oscuro">Oscuro</div>
+      </div>
+
+      <p>Tema actual: <strong id="temaActual">claro</strong></p>
+    </section>
+
+    <!--Ejemplo 2 evento submit -->
+    <section>
+      <h2>Ejemplo 2 Validación de formulario submit </h2>
+      <p>Llena el formulario y presiona "Registrarse". Si algo está mal, se muestra el error.</p>
+
+      <form id="formulario" novalidate>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre">
+        <small id="errorNombre"></small>
+
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo">
+        <small id="errorCorreo"></small>
+
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave">
+        <small id="errorClave"></small>
+
+        <button type="submit">Registrarse</button>
+      </form>
+
+      <p id="resultado"></p>
+    </section>
+
+    <!-- Ejemplo 3 lista dinámica de tareas -->
+    <section>
+      <h2>Ejemplo 3 Lista dinámica de tareas</h2>
+      <p>Escribe una tarea y presiona "Agregar". Para quitarla, presiona "Eliminar".</p>
+
+      <div class="nueva-tarea">
+        <input type="text" id="tareaNueva" placeholder="Nueva tarea">
+        <button type="button" id="botonAgregar">Agregar</button>
+      </div>
+
+      <p id="mensajeTarea"></p>
+
+      <ul id="listaTareas"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+    

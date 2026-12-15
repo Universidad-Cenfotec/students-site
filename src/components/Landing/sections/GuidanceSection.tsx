@@ -9,7 +9,7 @@ interface GuidanceSectionProps {
     blogPosts?: BlogPost[];
 }
 
-const FEATURED_NEWS: BlogPost = {
+const FEATURED_NEWS: BlogPost & { externalUrl?: string } = {
     id: 'becas-excelencia-mujeres-stem',
     title: 'Becas de Excelencia Mujeres STEM | Universidad CENFOTEC',
     description:
@@ -17,8 +17,9 @@ const FEATURED_NEWS: BlogPost = {
     image: {
         url: 'https://img.youtube.com/vi/_RcIF70hgkM/maxresdefault.jpg',
     },
+    externalUrl: 'https://www.youtube.com/watch?v=_RcIF70hgkM',
     status: 'published',
-} as BlogPost;
+} as BlogPost & { externalUrl?: string };
 
 const GuidanceSection: React.FC<GuidanceSectionProps> = ({ blogPosts }) => {
     const studentCouncilGraphic = 'https://res.cloudinary.com/glovooker/image/upload/v1722830884/students-site/student-council.png';
@@ -46,7 +47,10 @@ const GuidanceSection: React.FC<GuidanceSectionProps> = ({ blogPosts }) => {
     const apiPublishedPosts = posts.filter(
         (post) => (!post.status || post.status === "published") && post.title !== FEATURED_NEWS.title
     );
-    const publishedPosts = [FEATURED_NEWS, ...apiPublishedPosts];
+    const publishedPosts: (BlogPost & { externalUrl?: string })[] = [
+        FEATURED_NEWS,
+        ...apiPublishedPosts,
+    ];
 
     // Referencia para controlar el carrusel automático
     const carouselRef = useRef<HTMLDivElement>(null);
@@ -136,7 +140,18 @@ const GuidanceSection: React.FC<GuidanceSectionProps> = ({ blogPosts }) => {
                                 className="carousel carousel-center w-full space-x-6 p-4 bg-base-200/50 rounded-box overflow-x-auto scroll-smooth"
                             >
                                 {publishedPosts.map((post) => (
-                                    <div key={post.id} className="carousel-item">
+                                    <div
+                                        key={post.id}
+                                        className="carousel-item"
+                                        onClickCapture={
+                                            post.externalUrl
+                                                ? (e) => {
+                                                      e.stopPropagation();
+                                                      window.open(post.externalUrl, '_blank', 'noopener,noreferrer');
+                                                  }
+                                                : undefined
+                                        }
+                                    >
                                         <BlogCard
                                             id={post.id}
                                             title={post.title}

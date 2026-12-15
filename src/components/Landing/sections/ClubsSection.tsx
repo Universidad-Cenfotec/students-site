@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ClubCard } from "@/components/Community/components/ClubCard";
 import { Club } from "@/types/club";
 
@@ -12,11 +12,11 @@ const ClubsSection: React.FC = () => {
         const fetchClubs = async () => {
             try {
                 const apiBaseUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL ?? "http://localhost:3000";
-                const res = await fetch(`${apiBaseUrl}/api/clubs?limit=3`, { cache: "no-store" });
+                const res = await fetch(`${apiBaseUrl}/api/clubs?limit=50`, { cache: "no-store" });
                 if (!res.ok) throw new Error("Failed to fetch clubs");
 
                 const data = await res.json();
-                setClubs(Array.isArray(data.docs) ? data.docs.slice(0, 3) : []);
+                setClubs(Array.isArray(data.docs) ? data.docs : []);
             } catch (error) {
                 console.error(error);
             } finally {
@@ -26,6 +26,30 @@ const ClubsSection: React.FC = () => {
 
         fetchClubs();
     }, []);
+
+    // Referencia para controlar el carrusel automático
+    const carouselRef = useRef<HTMLDivElement>(null);
+
+    // Efecto para el movimiento automático del carrusel
+    useEffect(() => {
+        const carousel = carouselRef.current;
+        if (!carousel || clubs.length <= 1) return;
+
+        const interval = setInterval(() => {
+            const cardWidth = 320 + 24; // Ancho de la tarjeta (w-80 = 320px) + espacio (space-x-6 = 24px)
+            const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+
+            if (carousel.scrollLeft >= maxScrollLeft - 10) {
+                // Regresa suavemente al inicio cuando llega al final
+                carousel.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+                // Avanza a la siguiente tarjeta
+                carousel.scrollBy({ left: cardWidth, behavior: "smooth" });
+            }
+        }, 3500); // Se desplaza cada 3.5 segundos
+
+        return () => clearInterval(interval);
+    }, [clubs.length]);
 
     if (loading) {
         return (
@@ -46,8 +70,6 @@ const ClubsSection: React.FC = () => {
         );
     }
 
-    const visibleClubs = clubs.slice(0, 3);
-
     return (
         <div className="w-full max-w-7xl mx-auto h-auto text-center md:text-left my-32 px-8 md:px-24">
             <div className="badge badge-primary badge-lg mb-2 text-xs sm:text-sm font-semibold tracking-wider text-white">
@@ -59,17 +81,37 @@ const ClubsSection: React.FC = () => {
 
             <div className="card bg-base-100 shadow-xl">
                 <div className="card-body p-8 lg:p-12">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                        {visibleClubs.map((club) => (
-                            <ClubCard
-                                key={club.id}
-                                id={club.id}
-                                title={club.name}
-                                description={club.description}
-                                imageUrl={club.banner?.url ?? club.logo?.url ?? "/placeholder.jpg"}
-                            />
-                        ))}
-                    </div>
+                    {clubs.length > 0 ? (
+                        <div className="relative w-full">
+                            <div
+                                ref={carouselRef}
+                                className="carousel carousel-center w-full space-x-6 p-4 bg-base-200/50 rounded-box overflow-x-auto scroll-smooth"
+                            >
+                                {clubs.map((club) => (
+                                    <div key={club.id} className="carousel-item">
+                                        <ClubCard
+                                            id={club.id}
+                                            title={club.name}
+                                            description={club.description}
+                                            imageUrl={club.banner?.url ?? club.logo?.url ?? "/placeholder.jpg"}
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="flex justify-center w-full py-3 gap-2 text-xs text-gray-400">
+                                Desliza manualmente o espera el movimiento automático &larr; &rarr;
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="text-center py-12">
+                            <div className="alert alert-info">
+                                <div>
+                                    <h3 className="font-bold">No hay clubes disponibles</h3>
+                                    <div className="text-sm">Próximamente se publicarán nuevos clubes estudiantiles</div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
 
                     <div className="divider"></div>
 

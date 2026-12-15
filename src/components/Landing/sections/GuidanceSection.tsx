@@ -9,6 +9,17 @@ interface GuidanceSectionProps {
     blogPosts?: BlogPost[];
 }
 
+const FEATURED_NEWS: BlogPost = {
+    id: 'becas-excelencia-mujeres-stem',
+    title: 'Becas de Excelencia Mujeres STEM | Universidad CENFOTEC',
+    description:
+        'Estudiantes y docentes de Universidad CENFOTEC nos cuentan cómo las Becas de Excelencia Mujeres STEM transformaron su camino profesional en las distintas áreas de la ciencia, la tecnología y la innovación.',
+    image: {
+        url: 'https://img.youtube.com/vi/_RcIF70hgkM/maxresdefault.jpg',
+    },
+    status: 'published',
+} as BlogPost;
+
 const GuidanceSection: React.FC<GuidanceSectionProps> = ({ blogPosts }) => {
     const studentCouncilGraphic = 'https://res.cloudinary.com/glovooker/image/upload/v1722830884/students-site/student-council.png';
     const [posts, setPosts] = useState<BlogPost[]>(blogPosts || []);
@@ -31,8 +42,11 @@ const GuidanceSection: React.FC<GuidanceSectionProps> = ({ blogPosts }) => {
         }
     }, [blogPosts]);
 
-    // Filtrar publicaciones válidas (publicadas o sin propiedad status definida)
-    const publishedPosts = posts.filter((post) => !post.status || post.status === "published");
+    // Filtrar publicaciones válidas (publicadas o sin propiedad status definida) e incluir la noticia destacada
+    const apiPublishedPosts = posts.filter(
+        (post) => (!post.status || post.status === "published") && post.title !== FEATURED_NEWS.title
+    );
+    const publishedPosts = [FEATURED_NEWS, ...apiPublishedPosts];
 
     // Referencia para controlar el carrusel automático
     const carouselRef = useRef<HTMLDivElement>(null);

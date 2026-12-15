@@ -15,20 +15,20 @@ const LatestSection: React.FC = () => {
                             <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg">
                                 <iframe
                                     className="absolute top-0 left-0 w-full h-full rounded-lg"
-                                    src={ 'https://www.youtube.com/embed/8_sZJtCdGS8?si=9ieD0pU_ocmqv02e' }
+                                    src={'https://www.youtube.com/embed/_RcIF70hgkM'}
                                     frameBorder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
-                                    title="Embedded youtube"
+                                    title="Becas de Excelencia Mujeres STEM | Universidad CENFOTEC"
                                 ></iframe>
                             </div>
                         </div>
                         <div className="w-full text-center">
                             <h3 className="text-2xl sm:text-3xl font-semibold text-secondary mb-6">
-                                Conoce a Jeremy Villegas
+                                Becas de Excelencia Mujeres STEM | Universidad CENFOTEC
                             </h3>
                             <p className="text-gray-600 leading-relaxed">
-                                Un joven talentoso que combina su pasión por la tecnología con su habilidad en el ajedrez. Estudiante destacado de Ingeniería de Software en <span className="text-primary font-semibold">Universidad</span> <span className="text-primary font-din font-semibold">CENFOTEC</span>, Jeremy es un campeón universitario de ajedrez y ha representado a su país en diversas competencias.
+                                Estudiantes y docentes de <span className="text-primary font-semibold">Universidad</span> <span className="text-primary font-din font-semibold">CENFOTEC</span> nos cuentan cómo las Becas de Excelencia Mujeres STEM transformaron su camino profesional en las distintas áreas de la ciencia, la tecnología y la innovación.
                             </p>
                         </div>
                     </div>
